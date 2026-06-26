@@ -1,0 +1,366 @@
+:root {
+    --background-color: hsl(0, 100%, 100%);
+    --top-color: hsl(225, 100%, 98%);
+    --card-color: hsl(227, 47%, 96%);
+    --header-color: hsl(228, 12%, 44%);
+    --base-text-color: hsl(230, 17%, 14%);
+    --facebook-color: hsl(208, 92%, 53%);
+    --instagram-color: linear-gradient(to right, hsl(37, 97%, 70%), hsl(5, 77%, 71%), hsl(329, 70%, 58%));
+    --twitter-color: hsl(203, 89%, 53%);
+    --youtube-color: hsl(348, 97%, 39%);
+    --green: hsl(163, 72%, 41%);
+    --red: hsl(356, 69%, 56%);
+    --toggle-color: hsl(230, 22%, 74%);
+    --toggle-activate: linear-gradient(to right, hsl(210, 79%, 56%), hsl(146, 68%, 55%));
+    font-size: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+
+
+.dark-mode {
+    --background-color: hsl(230, 17%, 14%);
+    --top-color: hsl(232, 19%, 15%);
+    --card-color: hsl(228, 28%, 20%);
+    --header-color: hsl(230, 22%, 74%);
+    --base-text-color: hsl(0, 100%, 100%);
+    --toggle-color: linear-gradient(to right, hsl(210, 79%, 56%), hsl(146, 68%, 55%));
+}
+
+.vertical-center-collumn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--base-text-color);
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+header {
+    display: flex;
+    justify-content: flex-start;
+    align-items: left;
+    flex-direction: column;
+    background-color: var(--top-color);
+    border-radius: 0 0 10% 10%;
+    height: 20rem;
+    margin: 0;
+    padding: 1rem;
+    width: 100vw;
+}
+
+section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+section:first-of-type {
+    margin-top: -7rem;
+}
+
+h1 {
+    font-weight: 700;
+    font-size: 2rem;
+    margin-bottom: 0;
+}
+
+h1+p {
+    margin-top: 0;
+    color: var(--header-color);
+    font-size: 1;
+    font-weight: 700;
+    margin-top: 0.5rem;
+}
+
+hr {
+    border: none;
+    border-top: 2px solid var(--toggle-color);
+    width: 100%;
+}
+
+.toggle {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.toggle span {
+    color: var(--header-color);
+    font-weight: 700;
+}
+
+article a {
+    color: var(--header-color);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+article span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+
+}
+
+article span+p {
+    font-size: 6rem;
+    font-weight: 700;
+    margin: 1rem 0 0 0;
+}
+
+article h2 {
+    color: var(--header-color);
+    text-transform: uppercase;
+    letter-spacing: 0.5rem;
+    font-size: 1rem;
+    margin: 0.5rem 0 1.5rem 0;
+    font-weight: 400;
+}
+
+article h2+p {
+    display: flex;
+    align-items: center;
+    color: var(--green);
+    font-weight: 700;
+}
+
+article h2+p::before {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background: url(images/icon-up.svg) center / contain no-repeat;
+    margin-right: 0.5rem;
+}
+
+.facebook,
+.twitter,
+.instagram,
+.youtube {
+    position: relative;
+}
+
+.facebook::before,
+.twitter::before,
+.instagram::before,
+.youtube::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0.5rem;
+    border-radius: 0.5rem 0.5rem 0 0;
+}
+
+.facebook::before {
+    background-color: var(--facebook-color);
+}
+
+.twitter::before {
+    background-color: var(--twitter-color);
+}
+
+.instagram::before {
+    background-image: var(--instagram-color);
+}
+
+.youtube::before {
+    background-color: var(--youtube-color);
+}
+
+main {
+    padding: 1rem;
+    width: 100%;
+}
+
+section>h2 {
+    margin: 4rem 0 0.5rem 0;
+    font-size: 2rem;
+    color: var(--header-color);
+}
+
+
+span h3 {
+    font: 400;
+    color: var(--header-color);
+    margin: 0;
+}
+
+article span {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+}
+
+article span:last-of-type {
+    margin-top: 2rem;
+}
+
+article span p:first-of-type {
+    font-weight: 700;
+    font-size: 2rem;
+    margin: 0;
+}
+
+article span p:last-of-type {
+    margin: 0;
+}
+
+footer {
+    margin: 4rem 0 1rem 0;
+}
+
+/* https://www.w3schools.com/howto/howto_css_switch.asp */
+/* The switch - the box around the slider */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+
+/* Hide default HTML checkbox */
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* The slider */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--toggle-color);
+    -webkit-transition: .4s;
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    -webkit-transition: .4s;
+    transition: .4s;
+}
+
+input:checked+.slider {
+    background: var(--toggle-activate);
+}
+
+input:checked+.slider:before {
+    -webkit-transform: translateX(26px);
+    -ms-transform: translateX(26px);
+    transform: translateX(26px);
+}
+
+/* Rounded sliders */
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+article {
+    background-color: var(--card-color);
+    border-radius: 1rem;
+    width: 100%;
+    margin: 0;
+}
+
+section:first-of-type article {
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0;
+}
+
+section:last-of-type article {
+    padding: 1rem;
+    border-radius: 0.5rem;
+}
+
+@media (min-width: 700px) {
+    hr {
+        display: none;
+    }
+
+    header {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding-top: 2rem;
+        height: 20rem;
+        padding: 2rem 10rem 0 10rem;
+    }
+
+    section {
+        display: flex;
+        justify-content: center;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    section>h2 {
+        width: 100%;
+    }
+
+    article {
+        flex: 1 1 20rem;
+    }
+
+    main {
+        padding: 0 10rem 0 10rem;
+    }
+
+    footer {
+        display: flex;
+        margin-bottom: 1rem;
+    }
+
+    .toggle {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    h1{
+        margin: 0;
+    }
+}
